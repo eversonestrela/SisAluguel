@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: sisaluguel_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: sisaluguel
+      DB_USERNAME: sisaluguel
+      DB_PASSWORD: "password123"
+      APP_ENV: development
+      APP_DEBUG: "true"
+      APP_KEY: "sisaluguel_secret_key_change_in_production"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - sisaluguel_network
+
+  db:
+    image: mysql:8.0
+    container_name: sisaluguel_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sisaluguel
+      MYSQL_USER: sisaluguel
+      MYSQL_PASSWORD: "password123"
+      MYSQL_ROOT_PASSWORD: "rootpassword123"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sisaluguel_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: sisaluguel_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: sisaluguel
+      PMA_PASSWORD: "password123"
+    depends_on:
+      - db
+    networks:
+      - sisaluguel_network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  sisaluguel_network:
+    driver: bridge

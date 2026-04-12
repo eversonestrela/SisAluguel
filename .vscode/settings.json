@@ -1,0 +1,12 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^Get-ChildItem -Recurse -File c:\\\\GIT\\\\SisAluguel \\| Select-Object -ExpandProperty FullName \\| Sort-Object \\| ForEach-Object \\{ \\$_\\.Replace\\('c:\\\\GIT\\\\SisAluguel\\\\',''\\) \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^\\$pattern = '\\\\bFROM \\(users\\|properties\\|contracts\\|maintenances\\|messages\\|notices\\|notifications\\|system_configs\\|action_logs\\)\\\\b'\n\\$files = Get-ChildItem 'c:\\\\GIT\\\\SisAluguel\\\\app' -Filter '\\*\\.php' -Recurse\n\\$results = \\$files \\| Select-String -Pattern \\$pattern\nif \\(\\$results\\) \\{ \\$results \\| ForEach-Object \\{ \"\\$\\(\\$_\\.Filename\\):\\$\\(\\$_\\.LineNumber\\) => \\$\\(\\$_\\.Line\\.Trim\\(\\)\\)\" \\} \\}\nelse \\{ Write-Host \"NENHUM nome ingles de tabela encontrado em FROM\\.\" \\}\n\n\\$pattern2 = '\\\\bJOIN \\(users\\|properties\\|contracts\\|maintenances\\|messages\\|notices\\|notifications\\|system_configs\\|action_logs\\)\\\\b'\n\\$results2 = \\$files \\| Select-String -Pattern \\$pattern2\nif \\(\\$results2\\) \\{ \\$results2 \\| ForEach-Object \\{ \"\\$\\(\\$_\\.Filename\\):\\$\\(\\$_\\.LineNumber\\) => \\$\\(\\$_\\.Line\\.Trim\\(\\)\\)\" \\} \\}\nelse \\{ Write-Host \"NENHUM nome ingles de tabela encontrado em JOIN\\.\" \\}\n\n\\$pattern3 = '\\(INTO\\|UPDATE\\) \\(users\\|properties\\|contracts\\|maintenances\\|messages\\|notices\\|notifications\\|system_configs\\|action_logs\\)\\\\b'\n\\$results3 = \\$files \\| Select-String -Pattern \\$pattern3\nif \\(\\$results3\\) \\{ \\$results3 \\| ForEach-Object \\{ \"\\$\\(\\$_\\.Filename\\):\\$\\(\\$_\\.LineNumber\\) => \\$\\(\\$_\\.Line\\.Trim\\(\\)\\)\" \\} \\}\nelse \\{ Write-Host \"NENHUM nome ingles de tabela encontrado em INSERT/UPDATE\\.\" \\}\n$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
