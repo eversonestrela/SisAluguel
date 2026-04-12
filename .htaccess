@@ -1,9 +1,11 @@
 Options -Indexes
 RewriteEngine On
 
-# Serve real files & directories directly
+# Serve static assets (css, js, uploads, images) from public/ directory
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+RewriteRule ^(.+)$ public/$1 [L]
+
+# Route all other requests through the root index.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-
-# Route everything else through the root index.php
 RewriteRule ^ index.php [QSA,L]
