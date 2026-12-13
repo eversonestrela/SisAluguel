@@ -1,0 +1,21 @@
+# Dependências
+vendor/
+
+# Configurações com credenciais
+config/database.php
+
+# Uploads de usuários
+public/uploads/*
+!public/uploads/properties/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
